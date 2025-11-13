@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--========== UNICONS ==========-->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <!--========== BOXICONS ==========-->
+    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+
+    <!--========== SWIPER CSS ==========-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+
+    <!--========== MAIN CSS ==========-->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <title>My Portfolio Website</title>
+</head>
+
+<body>
+    <!--========== SIDEBAR ==========-->
+    <aside class="sidebar" id="sidebar">
+        <nav class="nav">
+            <div class="nav__logo">
+                <a href="index.html" class="nav__logo-text">
+                    GH
+                </a>
+            </div>
+
+            <div class="nav__menu">
+                <div class="menu">
+                    <ul class="nav__list">
+                        <li class="nav__item">
+                            <a href="#home" class="nav__link active-link">Home</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#about" class="nav__link">About</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#skills" class="nav__link">Skills</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#work" class="nav__link">Work</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#services" class="nav__link">Services</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#contact" class="nav__link">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="btn__share">
+                <i class="uil uil-share-alt social__share"></i>
+            </div>
+        </nav>
+    </aside>
+    <!--========== MAIN ==========-->
+    <main class="main">
+        <!--===== Home =====-->
+        <section class="home" id="home">
+            <div class="home__container container grid">
+                <div class="home__social">
+                    <span class="home__social-follow">Follow Me</span>
+                    <div class="home__social-links">
+                        <a href="https://www.facebook.com/Triaa.Ghaith/" target="_blank" class="home__social-link">
+                            <i class='uil uil-facebook-f'></i>
+                        </a>
+                        <a href="https://www.instagram.com/triaa.ghaith/" target="_blank" class="home__social-link">
+                            <i class='uil uil-instagram'></i>
+                        </a>
+                        <a href="https://twitter.com/TriaaGhaith" target="_blank" class="home__social-link">
+                            <i class='uil uil-twitter'></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="home__data">
+                    <h1 class="home__title">Hi, I'm Ghaith<span style="color: #3e6b74;">.T</span> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="verified-badge">
+                    <path fill="#14bfff" fill-rule="evenodd" d="M10.8277 1.51559C11.3682 0.828135 12.4097 0.828136 12.9502 1.51559L14.6969 3.73719L17.4159 2.96658C18.2572 2.72811 19.0998 3.34029 19.133 4.21416L19.2403 7.03817L21.893 8.01288C22.7138 8.3145 23.0356 9.30502 22.5488 10.0315L20.9757 12.3792L22.5488 14.727C23.0356 15.4535 22.7138 16.444 21.893 16.7456L19.2403 17.7203L19.133 20.5443C19.0998 21.4182 18.2572 22.0304 17.4159 21.7919L14.6969 21.0213L12.9502 23.2429C12.4097 23.9304 11.3682 23.9304 10.8277 23.2429L9.08097 21.0213L6.36203 21.7919C5.52067 22.0304 4.67808 21.4182 4.64488 20.5443L4.53758 17.7203L1.88494 16.7456C1.06411 16.444 0.742267 15.4535 1.22905 14.727L2.80215 12.3793L1.22905 10.0315C0.742266 9.30502 1.06411 8.3145 1.88494 8.01288L4.53758 7.03816L4.64488 4.21416C4.67808 3.34029 5.52067 2.72812 6.36203 2.96658L9.08097 3.73719L10.8277 1.51559ZM8.35859 11.8486C8.65148 11.5557 9.12635 11.5557 9.41925 11.8486L10.8889 13.3182L14.3586 9.84858C14.6515 9.55568 15.1264 9.55568 15.4192 9.84858C15.7121 10.1415 15.7121 10.6163 15.4192 10.9092L11.4192 14.9092C11.1264 15.2021 10.6515 15.2021 10.3586 14.9092L8.35859 12.9092C8.06569 12.6163 8.06569 12.1415 8.35859 11.8486Z" clip-rule="evenodd" class="color000000 svgShape"></path>
+                    </svg></h1>
+                    <h3 class="home__subtitle"></h3>
+
+                    <script>
+                        const subtitle = document.querySelector(".home__subtitle");
+                        const texts = [
+                            "Mobile Developer",
+                            "Student in IA",
+                            "Cybersecurity Enthusiast"
+                        ];
+
+                        let index = 0;
+                        function typeEffect(text, callback) {
+                            let i = 0;
+                            const typing = setInterval(() => {
+                                subtitle.textContent = text.substring(0, i + 1);
+                                i++;
+                                if (i === text.length) {
+                                    clearInterval(typing);
+                                    setTimeout(() => {
+                                        const deleting = setInterval(() => {
+                                            subtitle.textContent = text.substring(0, i--);
+                                            if (i < 0) {
+                                                clearInterval(deleting);
+                                                callback();
+                                            }
+                                        }, 50);
+                                    }, 1000);
+                                }
+                            }, 80);
+                        }
+                        function startAnimation() {
+                            typeEffect(texts[index], () => {
+                                index = (index + 1) % texts.length;
+                                startAnimation();
+                            });
+                        }
+                        setTimeout(startAnimation, 2000); // يبدأ بعد 1 ثانية
+                    </script>
+                    <p class="home__description">High level experience in web design and development knowledge,
+                        producing quality work.</p>
+
+                    <button class="animated-button" id="cvBtn">
+                        <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+                            </path>
+                        </svg>
+                        <span class="text">More About Me</span>
+                        <span class="circle"></span>
+                        <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="my__info">
+                    <div class="info__item">
+                        <button class="button__info__item" id="waBtn">
+                            Whatsapp
+                            <div class="icon">
+                                <i class="uil uil-whatsapp info__icon"></i>
+                            </div>
+                            </button>
+                        </button>
+                        <div class="info__item">
+                        <button class="button__info__item" id="messengerBtn">
+                            Messenger
+                            <div class="icon">
+                            <i class="uil uil-facebook-messenger info__icon"></i>
+                            </div>
+                        </button>
+                        </div>
+
+                        <div class="info__item">
+                        <button class="button__info__item" id="emailBtn">
+                            Email
+                            <div class="icon">
+                            <i class="uil uil-at info__icon"></i>
+                            </div>
+                        </button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+        <!--===== About =====-->
+        <section class="about section" id="about">
+            <h2 data-heading="My Inrto" class="section__title">
+                About Me
+            </h2>
+            <div class="about__container container grid">
+                <img src="assets/img/about-img.jpg" alt="" class="about__img">
+                <div class="about__data grid">
+                    <h3 class="about__heading">Hi, I'm Ghaith Triaa, Based in Sousse, Tunisia</h3>
+                    <p class="about__description">I am a student in IA. I am passionate about cybersecurity and web
+                        development and I am always looking for new challenges to improve my skills.</p>
+                    <div class="about__info">
+                        <div class=" about__box">
+                            <i class='uil uil-award about__icon'></i>
+                            <h3 class="about__title">Experience</h3>
+                            <span class="about__subtitle">3+ Years</span>
+                        </div>
+
+                        <div class="about__box">
+                            <i class='uil uil-suitcase-alt about__icon'></i>
+                            <h3 class="about__title">Completed</h3>
+                            <span class="about__subtitle">12+ Projects</span>
+                        </div>
+
+                        <div class="about__box">
+                            <i class='uil uil-headphones-alt about__icon'></i>
+                            <h3 class="about__title">Support</h3>
+                            <span class="about__subtitle">Online 24/7</span>
+                        </div>
+                    </div>
+                    <button class="about__button">
+                        <a href="#home">Contact Me</a>
+                        <div class="arrow"><i class="uil uil-arrow-circle-right"></i></div>
+                    </button>
+                </div>
+        </section>
+        <!--===== Qualification =====-->
+        <section class="qualification section">
+            <h2 data-heading="My Journey" class="section__title">
+                Qualification
+            </h2>
+            <div class="qualification__container container grid">
+
+                <div class="education">
+                    <h3 class="qualification__title">
+                        <i class="uil uil-graduation-cap"></i>
+                        Education
+                    </h3>
+                    <div class="timeline">
+                        <div class="timeline__item">
+                            <div class="circle-dot"></div>
+                            <h3 class="timeline__title">iTeam University</h3>
+                            <p class="timeline__text">Engineering Cycle in Artificial Intelligence and Data Science</p>
+                            <span class="timeline__date"><i class="uil uil-calendar-alt icon__qualification"></i>
+                                2025 - Present
+                            </span>
+                        </div>
+
+                        <div class="timeline__item">
+                            <div class="circle-dot"></div>
+                            <h3 class="timeline__title">Higher Institute of Technological Studies of Kasserine (ISET
+                                Kasserine)</h3>
+                            <p class="timeline__text">development of an Information System</p>
+                            <span class="timeline__date"><i class="uil uil-calendar-alt icon__qualification"></i>
+                                2022 - 2025
+                            </span>
+                        </div>
+
+                        <div class="timeline__item">
+                            <div class="circle-dot"></div>
+                            <h3 class="timeline__title">Enfidha 1 High School</h3>
+                            <p class="timeline__text">Technical Baccalaureate</p>
+                            <span class="timeline__date"><i class="uil uil-calendar-alt icon__qualification"></i>
+                                2021 - 2022
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience">
+                    <h3 class="qualification__title">
+                        <i class="uil uil-suitcase"></i>
+                        Experience
+                    </h3>
+                    <div class="timeline">
+                        <div class="timeline__item">
+                            <div class="circle-dot"></div>
+                            <h3 class="timeline__title">Frontend Developer</h3>
+                            <p class="timeline__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia,
+                                quos.</p>
+                            <span class="timeline__date"><i class="uil uil-calendar-alt icon__qualification"></i>
+                                2022 - Present
+                            </span>
+                        </div>
+                        <div class="timeline__item">
+                            <div class="circle-dot"></div>
+                            <h3 class="timeline__title">Frontend Developer</h3>
+                            <p class="timeline__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia,
+                                quos.</p>
+                            <span class="timeline__date"><i
+                                    class="uil uil-calendar-alt icon__qualification icon__qualification"></i>
+                                2022 - Present
+                            </span>
+                        </div>
+
+                        <div class="timeline__item">
+                            <div class="circle-dot"></div>
+                            <h3 class="timeline__title">Frontend Developer</h3>
+                            <p class="timeline__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia,
+                                quos.</p>
+                            <span class="timeline__date"><i class="uil uil-calendar-alt icon__qualification"></i>
+                                2022 - Present
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--===== Skills =====-->
+        <section class="skills section" id="skills">
+            <h2 data-heading="My Abilities" class="section__title">
+                Skills
+            </h2>
+            <div class="skills__container container grid">
+                <div class="skills__tabs">
+                    <div class="skills__header skills__active" data-target="#frontend">
+                        <i class="uil uil-brackets-curly skills_icon"></i>
+                        <div>
+                            <h1 class="skills__title">Frontend Developer</h1>
+                            <span class="skills__subtitle">More than 3 years</span>
+                        </div>
+                        <i class="uil uil-angle-down skills__arrow"></i>
+                    </div>
+
+                    <div class="skills__header" data-target="#design">
+                        <i class="uil uil-swatchbook skills_icon"></i>
+                        <div>
+                            <h1 class="skills__title">UI / UX Designer</h1>
+                            <span class="skills__subtitle">More than 5 years</span>
+                        </div>
+                        <i class="uil uil-angle-down skills__arrow"></i>
+                    </div>
+
+                    <div class="skills__header" data-target="#backend">
+                        <i class="uil uil-server-network skills_icon"></i>
+                        <div>
+                            <h1 class="skills__title">Backend Developer</h1>
+                            <span class="skills__subtitle">More than 2 years</span>
+                        </div>
+                        <i class="uil uil-angle-down skills__arrow"></i>
+                    </div>
+                </div>
+                <div class="skills__content">
+                    <div class="skills__group skills__active" data-content id="frontend">
+                        <div class="skills__list grid">
+
+                            <div class="skills__data" data-percentage="90">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">HTML</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage"></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="80">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">CSS</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage "></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="60">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">JavaScript</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage"></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="85">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">React</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage "></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="skills__group" data-content id="design">
+                        <div class="skills__list grid">
+
+                            <div class="skills__data" data-percentage="90">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">Figma</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage "></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="80">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">Sketch</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage "></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="70">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">Photoshop</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage "></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="85">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">React</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage "></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="skills__group" data-content id="backend">
+                        <div class="skills__list grid">
+
+                            <div class="skills__data" data-percentage="90">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">PHP</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage"></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="80">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">Python</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage"></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="60">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">MySQL</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage"></span>
+                                </div>
+                            </div>
+
+                            <div class="skills__data" data-percentage="85">
+                                <div class="skills__titles">
+                                    <h3 class="skills__name">Firebase</h3>
+                                    <span class="skills__number">0%</span>
+                                </div>
+                                <div class="skills__bar">
+                                    <span class="skills__percentage"></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--===== Work =====-->
+        <section class="work section" id="work">
+            <h2 data-heading="My Portfolio" class="section__title">Recent Works</h2>
+
+            <div class="work__filters">
+                <span class="work__item active-work" data-filter="all">All</span>
+                <span class="work__item" data-filter=".web">Web</span>
+                <span class="work__item" data-filter=".app">App</span>
+                <span class="work__item" data-filter=".design">Design</span>
+            </div>
+
+            <div class="work__container container grid">
+
+                <div class="work__card mix web">
+                    <img src="assets/img/work-1.webp" alt="" class="work__img">
+                    <h3 class="work__title">Personal Portfolio Website</h3>
+                    <span class="work__button">
+                        View Demo
+                        <i class="uil uil-arrow-right work__button-icon"></i>
+                    </span>
+                    <div class="portfolio__item-details">
+                        <h3 class="details__title">
+                            Personal Portfolio Website
+                        </h3>
+                        <p class="details__description">
+                            Personal Portfolio Website
+                        </p>
+                        <ul class="details__info">
+                            <li>Created - <span>2021</span></li>
+                            <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                            <li>Role - <span>Frontend Developer</span></li>
+                            <li>View Project - <span><a href="#" target="_blank">www.example.com</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="work__card mix app">
+                    <img src="assets/img/work-2.webp" alt="" class="work__img">
+                    <h3 class="work__title">Personal Portfolio Website</h3>
+                    <span class="work__button">
+                        View Demo
+                        <i class="uil uil-arrow-right work__button-icon"></i>
+                    </span>
+                    <div class="portfolio__item-details">
+                        <h3 class="details__title">
+                            Personal Portfolio Website
+                        </h3>
+                        <p class="details__description">
+                            Personal Portfolio Website
+                        </p>
+                        <ul class="details__info">
+                            <li>Created - <span>2021</span></li>
+                            <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                            <li>Role - <span>Frontend Developer</span></li>
+                            <li>View Project - <span><a href="#" target="_blank">www.example.com</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="work__card mix design">
+                    <img src="assets/img/work-3.webp" alt="" class="work__img">
+                    <h3 class="work__title">Personal Portfolio Website</h3>
+                    <span class="work__button">
+                        View Demo
+                        <i class="uil uil-arrow-right work__button-icon"></i>
+                    </span>
+                    <div class="portfolio__item-details">
+                        <h3 class="details__title">
+                            Personal Portfolio Website
+                        </h3>
+                        <p class="details__description">
+                            Personal Portfolio Website
+                        </p>
+                        <ul class="details__info">
+                            <li>Created - <span>2021</span></li>
+                            <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                            <li>Role - <span>Frontend Developer</span></li>
+                            <li>View Project - <span><a href="#" target="_blank">www.example.com</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="work__card mix app">
+                    <img src="assets/img/work-4.webp" alt="" class="work__img">
+                    <h3 class="work__title">Personal Portfolio Website</h3>
+                    <span class="work__button">
+                        View Demo
+                        <i class="uil uil-arrow-right work__button-icon"></i>
+                    </span>
+                    <div class="portfolio__item-details">
+                        <h3 class="details__title">
+                            Personal Portfolio Website
+                        </h3>
+                        <p class="details__description">
+                            Personal Portfolio Website
+                        </p>
+                        <ul class="details__info">
+                            <li>Created - <span>2021</span></li>
+                            <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                            <li>Role - <span>Frontend Developer</span></li>
+                            <li>View Project - <span><a href="#" target="_blank">www.example.com</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="work__card mix web">
+                    <img src="assets/img/work-5.webp" alt="" class="work__img">
+                    <h3 class="work__title">Personal Portfolio Website</h3>
+                    <span class="work__button">
+                        View Demo
+                        <i class="uil uil-arrow-right work__button-icon"></i>
+                    </span>
+                    <div class="portfolio__item-details">
+                        <h3 class="details__title">
+                            Personal Portfolio Website
+                        </h3>
+                        <p class="details__description">
+                            Personal Portfolio Website
+                        </p>
+                        <ul class="details__info">
+                            <li>Created - <span>2021</span></li>
+                            <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                            <li>Role - <span>Frontend Developer</span></li>
+                            <li>View Project - <span><a href="#" target="_blank">www.example.com</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="work__card mix design">
+                    <img src="assets/img/work-6.webp" alt="" class="work__img">
+                    <h3 class="work__title">Personal Portfolio Website</h3>
+                    <span class="work__button">
+                        View Demo
+                        <i class="uil uil-arrow-right work__button-icon"></i>
+                    </span>
+                    <div class="portfolio__item-details">
+                        <h3 class="details__title">
+                            Personal Portfolio Website
+                        </h3>
+                        <p class="details__description">
+                            Personal Portfolio Website
+                        </p>
+                        <ul class="details__info">
+                            <li>Created - <span>2021</span></li>
+                            <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                            <li>Role - <span>Frontend Developer</span></li>
+                            <li>View Project - <span><a href="#" target="_blank">www.example.com</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+        </section>
+        <!-- Portfolio Popup =====-->
+        <div class="portfolio__popup">
+            <div class="portfolio__popup-inner">
+                <div class="portfolio__popup-content grid">
+                    <span class="portfolio__popup-close"><i class="uil uil-times"></i></span>
+                    <div class="pp_thumbnail">
+                        <img src="assets/img/work-1.webp" alt="" class="portfolio__popup-img">
+                    </div>
+                    <div class="portfolio__popup-info">
+                        <div class="portfolio__popup-subtitle">Featured - <span>Design</span>
+                            <div class="portfolio__popup-body">
+                                <h3 class="details__title">
+                                    Personal Portfolio Website
+                                </h3>
+                                <p class="details__description">
+                                    Personal Portfolio Website
+                                </p>
+                                <ul class="details__info">
+                                    <li>Created - <span>2021</span></li>
+                                    <li>Technologies Used - <span>HTML | CSS | JavaScript</span></li>
+                                    <li>Role - <span>Frontend Developer</span></li>
+                                    <li> View Project : <span><a href="#">www.example.com</a></span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--===== Services =====-->
+        <section class="services section" id="services">
+            <h2 data-heading="My Services" class="section__title">What I Offer</h2>
+
+            <div class="services__container container grid">
+
+                <div class="services__content">
+                    <div>
+                        <i class="uil uil-web-grid services__icon"></i>
+                        <h3 class="services__title">Web <br> Development</h3>
+                    </div>
+                </div>
+
+                <div class="services__content">
+                    <div>
+                        <i class="uil uil-arrow services__icon"></i>
+                        <h3 class="services__title">App <br> Development</h3>
+                    </div>
+                </div>
+
+                <div class="services__content">
+                    <div>
+                        <i class="uil uil-edit services__icon"></i>
+                        <h3 class="services__title">UI/UX <br> Designer</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--===== Testimonials =====-->
+<section class="testimonials section">
+    <h2 data-heading="My Clients Say" class="section__title">Testimonials</h2>
+
+    <div class="testimonials__container container">
+        <div class="testimonials__inner">
+
+            <div class="testimonial__card">
+                <div class="testimonial__profile">
+                    <img src="assets/img/client2.jpg" alt="" class="testimonial__profile-img" />
+                    <div class="testimonial__profile-data">
+                        <span class="testimonial__profile-name">
+                            Sara Ben Ali 
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="verified-badge">
+  <path fill="#14bfff" fill-rule="evenodd" d="M10.8277 1.51559C11.3682 0.828135 12.4097 0.828136 12.9502 1.51559L14.6969 3.73719L17.4159 2.96658C18.2572 2.72811 19.0998 3.34029 19.133 4.21416L19.2403 7.03817L21.893 8.01288C22.7138 8.3145 23.0356 9.30502 22.5488 10.0315L20.9757 12.3792L22.5488 14.727C23.0356 15.4535 22.7138 16.444 21.893 16.7456L19.2403 17.7203L19.133 20.5443C19.0998 21.4182 18.2572 22.0304 17.4159 21.7919L14.6969 21.0213L12.9502 23.2429C12.4097 23.9304 11.3682 23.9304 10.8277 23.2429L9.08097 21.0213L6.36203 21.7919C5.52067 22.0304 4.67808 21.4182 4.64488 20.5443L4.53758 17.7203L1.88494 16.7456C1.06411 16.444 0.742267 15.4535 1.22905 14.727L2.80215 12.3793L1.22905 10.0315C0.742266 9.30502 1.06411 8.3145 1.88494 8.01288L4.53758 7.03816L4.64488 4.21416C4.67808 3.34029 5.52067 2.72812 6.36203 2.96658L9.08097 3.73719L10.8277 1.51559ZM8.35859 11.8486C8.65148 11.5557 9.12635 11.5557 9.41925 11.8486L10.8889 13.3182L14.3586 9.84858C14.6515 9.55568 15.1264 9.55568 15.4192 9.84858C15.7121 10.1415 15.7121 10.6163 15.4192 10.9092L11.4192 14.9092C11.1264 15.2021 10.6515 15.2021 10.3586 14.9092L8.35859 12.9092C8.06569 12.6163 8.06569 12.1415 8.35859 11.8486Z" clip-rule="evenodd" class="color000000 svgShape"></path>
+</svg>
+                        </span>
+                        <span class="testimonial__profile-detail">Entrepreneur</span>
+                    </div>
+                </div>
+                <p class="testimonial__description">
+                    <span class="testimonial__quote"><i class="bx bxs-quote-alt-left"></i></span>
+                    Ghaith helped us redesign our website and the results were amazing! The workflow was smooth and professional.
+                    <span class="testimonial__quote_right"><i class="bx bxs-quote-alt-right"></i></span>
+                </p>
+                <h3 class="testimonial__date">10th Jan, 2023</h3>
+            </div>
+
+            <div class="testimonial__card">  
+                <div class="testimonial__profile">
+                    <img src="assets/img/client1.jpg" alt="" class="testimonial__profile-img" />
+                    <div class="testimonial__profile-data">
+                        <span class="testimonial__profile-name">Mohamed Trabelsi <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="verified-badge">
+  <path fill="#14bfff" fill-rule="evenodd" d="M10.8277 1.51559C11.3682 0.828135 12.4097 0.828136 12.9502 1.51559L14.6969 3.73719L17.4159 2.96658C18.2572 2.72811 19.0998 3.34029 19.133 4.21416L19.2403 7.03817L21.893 8.01288C22.7138 8.3145 23.0356 9.30502 22.5488 10.0315L20.9757 12.3792L22.5488 14.727C23.0356 15.4535 22.7138 16.444 21.893 16.7456L19.2403 17.7203L19.133 20.5443C19.0998 21.4182 18.2572 22.0304 17.4159 21.7919L14.6969 21.0213L12.9502 23.2429C12.4097 23.9304 11.3682 23.9304 10.8277 23.2429L9.08097 21.0213L6.36203 21.7919C5.52067 22.0304 4.67808 21.4182 4.64488 20.5443L4.53758 17.7203L1.88494 16.7456C1.06411 16.444 0.742267 15.4535 1.22905 14.727L2.80215 12.3793L1.22905 10.0315C0.742266 9.30502 1.06411 8.3145 1.88494 8.01288L4.53758 7.03816L4.64488 4.21416C4.67808 3.34029 5.52067 2.72812 6.36203 2.96658L9.08097 3.73719L10.8277 1.51559ZM8.35859 11.8486C8.65148 11.5557 9.12635 11.5557 9.41925 11.8486L10.8889 13.3182L14.3586 9.84858C14.6515 9.55568 15.1264 9.55568 15.4192 9.84858C15.7121 10.1415 15.7121 10.6163 15.4192 10.9092L11.4192 14.9092C11.1264 15.2021 10.6515 15.2021 10.3586 14.9092L8.35859 12.9092C8.06569 12.6163 8.06569 12.1415 8.35859 11.8486Z" clip-rule="evenodd" class="color000000 svgShape"></path>
+</svg></span>
+                        <span class="testimonial__profile-detail">Small Business Owner</span>
+                    </div>
+                </div>
+                <p class="testimonial__description">
+                    <span class="testimonial__quote"><i class="bx bxs-quote-alt-left"></i></span>
+                    Excellent work on the mobile app! It's fast, intuitive, and the design is top-notch. Highly recommend.
+                    <span class="testimonial__quote_right"><i class="bx bxs-quote-alt-right"></i></span>
+                </p>
+                <div class="testimonial__date">23rd Feb, 2023</div>
+            </div>
+
+            <div class="testimonial__card">
+                <div class="testimonial__profile">
+                    <img src="assets/img/client4.jpg" alt="" class="testimonial__profile-img" />
+                    <div class="testimonial__profile-data">
+                    <span class="testimonial__profile-name">
+                        Leila Hamdi 
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="verified-badge">
+  <path fill="#14bfff" fill-rule="evenodd" d="M10.8277 1.51559C11.3682 0.828135 12.4097 0.828136 12.9502 1.51559L14.6969 3.73719L17.4159 2.96658C18.2572 2.72811 19.0998 3.34029 19.133 4.21416L19.2403 7.03817L21.893 8.01288C22.7138 8.3145 23.0356 9.30502 22.5488 10.0315L20.9757 12.3792L22.5488 14.727C23.0356 15.4535 22.7138 16.444 21.893 16.7456L19.2403 17.7203L19.133 20.5443C19.0998 21.4182 18.2572 22.0304 17.4159 21.7919L14.6969 21.0213L12.9502 23.2429C12.4097 23.9304 11.3682 23.9304 10.8277 23.2429L9.08097 21.0213L6.36203 21.7919C5.52067 22.0304 4.67808 21.4182 4.64488 20.5443L4.53758 17.7203L1.88494 16.7456C1.06411 16.444 0.742267 15.4535 1.22905 14.727L2.80215 12.3793L1.22905 10.0315C0.742266 9.30502 1.06411 8.3145 1.88494 8.01288L4.53758 7.03816L4.64488 4.21416C4.67808 3.34029 5.52067 2.72812 6.36203 2.96658L9.08097 3.73719L10.8277 1.51559ZM8.35859 11.8486C8.65148 11.5557 9.12635 11.5557 9.41925 11.8486L10.8889 13.3182L14.3586 9.84858C14.6515 9.55568 15.1264 9.55568 15.4192 9.84858C15.7121 10.1415 15.7121 10.6163 15.4192 10.9092L11.4192 14.9092C11.1264 15.2021 10.6515 15.2021 10.3586 14.9092L8.35859 12.9092C8.06569 12.6163 8.06569 12.1415 8.35859 11.8486Z" clip-rule="evenodd" class="color000000 svgShape"></path>
+</svg>                    </span>
+                        <span class="testimonial__profile-detail">Startup Founder</span>
+                    </div>
+                </div>
+                <p class="testimonial__description">
+                    <span class="testimonial__quote"><i class="bx bxs-quote-alt-left"></i></span>
+                    Working with Ghaith was a pleasure. He delivered the project ahead of schedule and provided great support even after launch.
+                    <span class="testimonial__quote_right"><i class="bx bxs-quote-alt-right"></i></span>
+                </p>
+                <h3 class="testimonial__date">5th Mar, 2023</h3>
+            </div>
+
+            <div class="testimonial__card">
+                <div class="testimonial__profile">
+                    <img src="assets/img/client3.png" alt="" class="testimonial__profile-img" />
+                    <div class="testimonial__profile-data">
+                        <span class="testimonial__profile-name">Khaled Jerbi <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="verified-badge">
+  <path fill="#14bfff" fill-rule="evenodd" d="M10.8277 1.51559C11.3682 0.828135 12.4097 0.828136 12.9502 1.51559L14.6969 3.73719L17.4159 2.96658C18.2572 2.72811 19.0998 3.34029 19.133 4.21416L19.2403 7.03817L21.893 8.01288C22.7138 8.3145 23.0356 9.30502 22.5488 10.0315L20.9757 12.3792L22.5488 14.727C23.0356 15.4535 22.7138 16.444 21.893 16.7456L19.2403 17.7203L19.133 20.5443C19.0998 21.4182 18.2572 22.0304 17.4159 21.7919L14.6969 21.0213L12.9502 23.2429C12.4097 23.9304 11.3682 23.9304 10.8277 23.2429L9.08097 21.0213L6.36203 21.7919C5.52067 22.0304 4.67808 21.4182 4.64488 20.5443L4.53758 17.7203L1.88494 16.7456C1.06411 16.444 0.742267 15.4535 1.22905 14.727L2.80215 12.3793L1.22905 10.0315C0.742266 9.30502 1.06411 8.3145 1.88494 8.01288L4.53758 7.03816L4.64488 4.21416C4.67808 3.34029 5.52067 2.72812 6.36203 2.96658L9.08097 3.73719L10.8277 1.51559ZM8.35859 11.8486C8.65148 11.5557 9.12635 11.5557 9.41925 11.8486L10.8889 13.3182L14.3586 9.84858C14.6515 9.55568 15.1264 9.55568 15.4192 9.84858C15.7121 10.1415 15.7121 10.6163 15.4192 10.9092L11.4192 14.9092C11.1264 15.2021 10.6515 15.2021 10.3586 14.9092L8.35859 12.9092C8.06569 12.6163 8.06569 12.1415 8.35859 11.8486Z" clip-rule="evenodd" class="color000000 svgShape"></path>
+</svg></span>
+                        <span class="testimonial__profile-detail">Marketing Manager</span>
+                    </div>
+                </div>
+                <p class="testimonial__description">
+                    <span class="testimonial__quote"><i class="bx bxs-quote-alt-left"></i></span>
+                    His attention to detail and creativity brought our project to life. Communication was easy and professional all the way.
+                    <span class="testimonial__quote_right"><i class="bx bxs-quote-alt-right"></i></span>
+                </p>
+                <h3 class="testimonial__date">18th Apr, 2023</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        <!--===== Contact =====-->
+        <section class="contact section" id="contact">
+            <h2 data-heading="Contact Me" class="section__title">Contact</h2>
+
+            <div class="contact__container container grid">
+
+                <div class="contact__content">
+                    <div class="contact__info">
+                        <div class="contact__card">
+                            <i class="uil uil-phone contact__card-icon"></i>
+                            <div>
+                                <span class="contact__card-title">Call Me</span>
+                                <span class="contact__card-data">+216 96 429 959</span>
+                            </div>
+                            <span class="contact__button">
+                                Call Now
+                                <i class="uil uil-phone contact__button-icon"></i>
+                            </span>
+                        </div>
+
+                        <div class="contact__card">
+                            <i class="uil uil-envelope contact__card-icon"></i>
+                            <div>
+                                <span class="contact__card-title">Email</span>
+                                <span class="contact__card-data">ghaith.triaa.dev@gmail.com</span>
+                            </div>
+                            <span class="contact__button">
+                                Write Me
+                                <i class="uil uil-envelope contact__button-icon"></i>
+                            </span>
+                        </div>
+
+                        <div class="contact__card">
+                            <i class="uil uil-map-marker contact__card-icon"></i>
+                            <div>
+                                <span class="contact__card-title">Location</span>
+                                <span class="contact__card-data">Sousse, Tunisia</span>
+                            </div>
+                            <span class="contact__button">
+                                Visit Me
+                                <i class="uil uil-map-marker contact__button-icon"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact__content">
+                    <form action="" class="contact__form grid">
+                        <div class="input__container">
+                            <input type="text" class="input">
+                            <label for="">Username</label>
+                        </div>
+
+                        <div class="input__container">
+                            <input type="email" class="input">
+                            <label for="">Email</label>
+                        </div>
+
+                        <div class="input__container">
+                            <input type="tel" class="input">
+                            <label for="">Phone</label>
+                        </div>
+
+                        <div class="input__container textarea">
+                            <textarea name="" id="" class="input"></textarea>
+                            <label for="">Message</label>
+                        </div>
+                        <button  class="about__button">
+                            Send Message
+                            <div class="arrow">
+                                <i class="uil uil-arrow-circle-right info__icon"></i>
+                            </div>
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!--===== FOOTER =====-->
+        <section class="footer">
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__grid">
+                <!-- About Section -->
+                <div class="footer__about">
+                    <h3 class="footer__heading">About Me</h3>
+                    <p>
+                    Passionate Frontend & Mobile Developer crafting smart, secure applications 
+                    leveraging <span class="highlight-ai">AI</span> and modern web technologies. 
+                    Currently enhancing expertise in <span class="highlight-ai">Artificial Intelligence</span> 
+                    and <span class="highlight-cyber">Cybersecurity</span>.
+                    </p>
+
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer__links-section">
+                    <h3 class="footer__heading">Quick Links</h3>
+                    <div class="footer__links">
+                        <a href="#about" class="footer__link">
+                            <i class="uil uil-user"></i> About
+                        </a>
+                        <a href="#work" class="footer__link">
+                            <i class="uil uil-briefcase-alt"></i> Projects
+                        </a>
+                        <a href="#qualification" class="footer__link">
+                            <i class="uil uil-award"></i> Certifications
+                        </a>
+                        <a href="#contact" class="footer__link">
+                            <i class="uil uil-envelope"></i> Contact
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Tech Stack -->
+                <div class="footer__tech-section">
+                    <h3 class="footer__heading">Tech Stack</h3>
+                    <div class="footer__tech">
+                        <span class="tech__item">Flutter</span>
+                        <span class="tech__item">Spring Boot</span>
+                        <span class="tech__item">Python</span>
+                        <span class="tech__item">React</span>
+                        <span class="tech__item">Cybersecurity</span>
+                        <span class="tech__item">JavaScript</span>
+                    </div>
+                </div>
+                
+                <!-- Contact & Social -->
+                <div class="footer__contact-section">
+                    <h3 class="footer__heading">Let's Connect</h3>
+                    <p class="footer__contact-text">Let's build something amazing together. Reach out for collaborations or just to say hello!</p>
+                    
+                    <div class="footer__socials">
+                        <a href="https://linkedin.com/in/ghaith-triaa" class="footer__social" target="_blank">
+                            <i class="uil uil-linkedin-alt"></i>
+                        </a>
+                        <a href="https://github.com/ghaith-triaa" class="footer__social" target="_blank">
+                            <i class="uil uil-github-alt"></i>
+                        </a>
+                        <a href="https://instagram.com/triaa.ghaith" class="footer__social" target="_blank">
+                            <i class="uil uil-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com/TriaaGhaith" class="footer__social" target="_blank">
+                            <i class="uil uil-twitter-alt"></i>
+                        </a>
+                    </div>
+                    
+                    <a href="mailto:ghaith.triaa.dev@gmail.com" class="footer__email">
+                        <i class="uil uil-at"></i> ghaith.triaa.dev@gmail.com
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="footer__bottom">
+                <p>&copy; 2023 Ghaith Triaa. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+        </section>
+    </main>
+
+    <!--========== SCROLL UP ==========-->
+
+
+    <!--========== MIXITUP FILTER ==========-->
+    <script src="assets/js/mixitup.min.js"></script>
+
+    <!--========== SWIPER JS ==========-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+
+    <!--========== MAIN JS ==========-->
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
