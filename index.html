@@ -824,13 +824,22 @@
                             <textarea name="" id="" class="input"></textarea>
                             <label for="">Message</label>
                         </div>
-                        <button  class="about__button">
-                            Send Message
-                            <div class="arrow">
-                                <i class="uil uil-arrow-circle-right info__icon"></i>
-                            </div>
-                        </button>
+                        <button class="about__button" id="sendMessageBtn">
+                        Send Message
+                        <div class="arrow">
+                            <i class="uil uil-arrow-circle-right info__icon"></i>
+                        </div>
+                    </button>
 
+                    <!-- Snackbar -->
+                    <div id="snackbar"> 
+                    <lottie-player 
+                        src="assets/json/verified.json"
+                        loop
+                        autoplay>
+                    </lottie-player>
+                    Message sent successfully!
+                    </div>
                     </form>
                 </div>
             </div>
@@ -928,6 +937,9 @@
 
     <!--========== SWIPER JS ==========-->
     <script src="assets/js/swiper-bundle.min.js"></script>
+
+    <!-- Lottie Files -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 
     <!--========== MAIN JS ==========-->
     <script src="assets/js/main.js"></script>

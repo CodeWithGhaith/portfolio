@@ -192,5 +192,17 @@ document.querySelectorAll('.services__content').forEach(card => {
     const cvLink = 'assets/files/GhaithTriaa_CV.pdf'; 
     window.open(cvLink, '_blank');
   });
+const button = document.getElementById('sendMessageBtn');
+const snackbar = document.getElementById('snackbar');
+
+button.addEventListener('click', () => {
+    // Add show class
+    snackbar.classList.add('show');
+
+    // Remove after 3 seconds
+    setTimeout(() => {
+        snackbar.classList.remove('show');
+    }, 3000);
+});
 
 

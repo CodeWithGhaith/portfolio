@@ -1380,6 +1380,45 @@ textarea.input {
     }
 }
 
+/* Base snackbar */
+#snackbar {
+    visibility: hidden;
+    min-width: 280px;
+    max-width: 90%;
+    background-color: greenyellow; /* success color */
+    color: #0A0A10;
+    text-align: center;
+    border-radius: 16px;
+    padding: 16px 24px;
+    position: fixed;
+    bottom: -100px; /* start hidden below screen */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    z-index: 1000;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: bottom 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+}
+
+/* Show animation */
+#snackbar.show {
+    visibility: visible;
+    bottom: 50px; /* slide up */
+    opacity: 1;
+}
+
+#snackbar lottie-player {
+    width: 50px !important;
+    height: 50px !important;
+    transition: transform 0.5s ease;
+}
+
+
 .footer {
     background: linear-gradient(135deg, #0d1117 0%, #1c1f25 100%);
     color: var(--text-color);
@@ -1708,6 +1747,17 @@ textarea.input {
         grid-template-columns: repeat(2, 1fr);
         gap: 2rem;
     }
+    #snackbar {
+                padding: 16px 24px;
+                font-size: var(--normal-font-size);
+                border-radius: 16px;
+                bottom: 50px;
+            }
+            
+            #snackbar lottie-player {
+                width: 40px !important;
+                height: 40px !important;
+            }
 
 }
 
@@ -1916,6 +1966,17 @@ textarea.input {
     .footer__socials {
         justify-self: center;
     }
+    #snackbar {
+                padding: 14px 20px;
+                font-size: 15px;
+                border-radius: 14px;
+                bottom: 40px;
+            }
+            
+            #snackbar lottie-player {
+                width: 45px !important;
+                height: 45px !important;
+            }
 }
 
 /* For Mobile Devices */
@@ -2038,6 +2099,19 @@ textarea.input {
     .footer {
         padding: 3rem 0 1.5rem;
     }
+
+    #snackbar {
+                padding: 12px 0px;
+                font-size: var(--small-font-size);
+                border-radius: 12px;
+                bottom: 30px;
+                min-width: 275px;
+            }
+            
+            #snackbar lottie-player {
+                width: 30px !important;
+                height: 30px !important;
+            }
 }
 
 /* For Small Mobile Devices */
@@ -2135,4 +2209,10 @@ textarea.input {
     .footer__copy {
         margin-top: var(--mb-2);
     }
+
+    #snackbar {
+        font-size: 14px;
+        padding: 12px 20px;
+        border-radius: 4px;
+        }
 }
